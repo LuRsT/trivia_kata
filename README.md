@@ -18,10 +18,10 @@ category. A correct answer earns a gold coin, a wrong answer sends the player to
 
 | Name | Roll No. | Responsibility |
 |------|----------|----------------|
-| _Member 1 name_ | _roll no._ | Repository setup, README, extract-method branch |
-| _Member 2 name_ | _roll no._ | Tests, magic numbers / rename branch |
-| _Member 3 name_ | _roll no._ | Question-deck / lookup branches, CI |
-| _Member 4 name_ | _roll no._ | Analysis and UML, Player / Board / output-seam branches |
+| Farhan | _roll no._ | Repository setup, README, extract-method branch |
+| Zubair | _roll no._ | Tests, magic numbers / rename branch |
+| Taha | _roll no._ | Question-deck / lookup branches, CI |
+| Ali | _roll no._ | Analysis and UML, Player / Board / output-seam branches |
 
 ## Requirements
 
