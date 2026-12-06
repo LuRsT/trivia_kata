@@ -111,7 +111,7 @@ class Game:
             str(self.purses[self.current_player]) +
             ' Gold Coins.')
 
-        winner = self._did_player_win()
+        winner = self._no_winner_yet()
         self._next_player()
         return winner
 
@@ -127,7 +127,7 @@ class Game:
         self.current_player += 1
         if self.current_player == len(self.players): self.current_player = 0
 
-    def _did_player_win(self):
+    def _no_winner_yet(self):
         return not (self.purses[self.current_player] == COINS_TO_WIN)
 
 
