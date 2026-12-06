@@ -3,6 +3,7 @@
 BOARD_SIZE = 12     # squares on the board; positions are 0 .. BOARD_SIZE - 1
 COINS_TO_WIN = 6    # gold coins a player needs to win
 QUESTIONS_PER_CATEGORY = 50
+CATEGORIES = ('Pop', 'Science', 'Sports', 'Rock')  # squares cycle through these in order
 PLAYER_SLOTS = 6    # size of the per-player bookkeeping lists (index 0 is never used)
 
 
@@ -83,16 +84,7 @@ class Game:
 
     @property
     def _current_category(self):
-        if self.places[self.current_player] == 0: return 'Pop'
-        if self.places[self.current_player] == 4: return 'Pop'
-        if self.places[self.current_player] == 8: return 'Pop'
-        if self.places[self.current_player] == 1: return 'Science'
-        if self.places[self.current_player] == 5: return 'Science'
-        if self.places[self.current_player] == 9: return 'Science'
-        if self.places[self.current_player] == 2: return 'Sports'
-        if self.places[self.current_player] == 6: return 'Sports'
-        if self.places[self.current_player] == 10: return 'Sports'
-        return 'Rock'
+        return CATEGORIES[self.places[self.current_player] % len(CATEGORIES)]
 
     def was_correctly_answered(self):
         in_penalty_box = self.in_penalty_box[self.current_player]
