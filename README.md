@@ -1,44 +1,63 @@
-# Trivia Kata for Python 3
+# SCD-Group-8-Refactoring
 
-This is a copy of https://github.com/jbrains/trivia/ except that it's
-just the Python one, and I changed it to be used with Python 3.
+Refactoring of the **Trivia Game** legacy code (Group 8, Software Construction & Development).
 
-## Pre-requisites:
+* Legacy source: [LuRsT/trivia_kata](https://github.com/LuRsT/trivia_kata) (a Python 3 copy of [jbrains/trivia](https://github.com/jbrains/trivia))
+* Refactoring focus: **Large Class, extract cohesive responsibilities, seams**
+* Rule of the project: *external behaviour never changes*. Every refactoring is guarded by
+  characterization tests and a golden-master test that must pass before and after each step.
 
-- Install `uv` if you don't have it.
+## The game in one paragraph
 
-## How to run:
+2 to 6 players move around a 12-square board. Each square belongs to a category
+(Pop, Science, Sports, Rock). A player rolls a die, moves, and answers a question from that
+category. A correct answer earns a gold coin, a wrong answer sends the player to the penalty box
+(only an odd roll gets them out again). The first player to own 6 coins wins.
 
-- `make` to run unit tests
-- `make gold` to run golden test
+## Group members
 
-Alternatively, read the Makefile and run the commands inside.
+| Name | Roll No. | Responsibility |
+|------|----------|----------------|
+| _Member 1 name_ | _roll no._ | Repository setup, README, extract-method branch |
+| _Member 2 name_ | _roll no._ | Tests, magic numbers / rename branch |
+| _Member 3 name_ | _roll no._ | Question-deck / lookup branches, CI |
+| _Member 4 name_ | _roll no._ | Analysis and UML, Player / Board / output-seam branches |
 
-## How to kata this kata:
+## Requirements
 
-This is a Refactoring Kata, you get some code that could be improved and what
-you do is write some code and refactor until can't do it anymore.
+* Python 3.13 or newer (3.10+ also works)
+* `pytest` (`pip install pytest`), or [`uv`](https://docs.astral.sh/uv/)
 
-I will leave a golden test, but it's a good exercise to write them yourself,
-there's also a failing unit test that you can fix and start hacking on.
+## How to run
 
-Text taken from: http://legacycoderetreat.typepad.com/
+```bash
+# play one random game (prints the whole game to the console)
+python3 trivia.py
 
-### More guided practice
+# run the whole test suite (unit + characterization + golden master)
+python3 -m pytest -q          # or: make        (uses uv)
 
-I run Legacy Code Retreat with more guidance than a typical Code Retreat. I have so far used these exercises in this sequence:
+# replay the original single-seed golden master
+python3 produce_golden.py | diff - golden.txt && echo "golden OK"
+```
 
-- Do anything you like, but try to add tests changing the code as little as you can.
-- Use the Golden Master technique to generate characterisation tests (I make this a 20-minute iteration and explain the exercise below).
-- Practise using the Subclass to Test refactoring.
-- Practise using Subclass to Test, followed immediately by Replace Inheritance with Delegation.
-- Practise extracting Pure Functions, that is, functions with no side effects. (Be careful! You think there's no side effects, but if can't mark the function as abstract/class-level, then there might still be side effects!)
+## Branching strategy
 
-As always, write whatever tests will help you do these things safely and correctly. Whatever you do, do what you don't normally do!
+| Branch | Purpose |
+|--------|---------|
+| `main` | Protected. Only receives the final release PR from `develop`. |
+| `develop` | Integration branch. Every refactoring arrives here through a Pull Request. |
+| `refactor/*` | One branch per refactoring, one Pull Request each. |
 
-After each iteration, throw away your changes except for the Golden Master
-exercise. I recommend that people keep their Golden Master to help them with
-the other exercises.
+Commit messages follow `type: summary` (`refactor:`, `test:`, `docs:`, `ci:`, `chore:`).
 
-For the last two iterations of the day, keep the changes after iteration 1, but
-switch partners.
+## Documentation
+
+* [`docs/baseline-analysis.md`](docs/baseline-analysis.md) - code smells and the Fowler refactoring planned for each
+* [`docs/design-model.png`](docs/design-model.png) - target UML class diagram (after refactoring)
+* [`docs/design-model-before.png`](docs/design-model-before.png) - UML class diagram of the legacy code
+
+## About the original kata
+
+The original kata text and golden master come from LuRsT/trivia_kata; the `upstream` history is
+preserved at the beginning of this repository.
