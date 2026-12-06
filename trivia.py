@@ -107,13 +107,11 @@ class Game:
                     ' Gold Coins.')
 
                 winner = self._did_player_win()
-                self.current_player += 1
-                if self.current_player == len(self.players): self.current_player = 0
+                self._next_player()
 
                 return winner
             else:
-                self.current_player += 1
-                if self.current_player == len(self.players): self.current_player = 0
+                self._next_player()
                 return True
 
 
@@ -128,8 +126,7 @@ class Game:
                 ' Gold Coins.')
 
             winner = self._did_player_win()
-            self.current_player += 1
-            if self.current_player == len(self.players): self.current_player = 0
+            self._next_player()
 
             return winner
 
@@ -138,9 +135,12 @@ class Game:
         print(self.players[self.current_player] + " was sent to the penalty box")
         self.in_penalty_box[self.current_player] = True
 
+        self._next_player()
+        return True
+
+    def _next_player(self):
         self.current_player += 1
         if self.current_player == len(self.players): self.current_player = 0
-        return True
 
     def _did_player_win(self):
         return not (self.purses[self.current_player] == 6)
