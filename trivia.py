@@ -50,16 +50,14 @@ class Game:
         print("They have rolled a %s" % roll)
 
         if self.in_penalty_box[self.current_player]:
-            if roll % 2 != 0:
-                self.is_getting_out_of_penalty_box = True
-
-                print("%s is getting out of the penalty box" % self.players[self.current_player])
-                self._move_and_ask(roll)
-            else:
+            if roll % 2 == 0:
                 print("%s is not getting out of the penalty box" % self.players[self.current_player])
                 self.is_getting_out_of_penalty_box = False
-        else:
-            self._move_and_ask(roll)
+                return
+            self.is_getting_out_of_penalty_box = True
+            print("%s is getting out of the penalty box" % self.players[self.current_player])
+
+        self._move_and_ask(roll)
 
     def _move_and_ask(self, roll):
         self.places[self.current_player] = self.places[self.current_player] + roll
@@ -92,16 +90,14 @@ class Game:
         return 'Rock'
 
     def was_correctly_answered(self):
-        if self.in_penalty_box[self.current_player]:
-            if self.is_getting_out_of_penalty_box:
-                print('Answer was correct!!!!')
-                return self._award_coin_and_end_turn()
-            else:
-                self._next_player()
-                return True
-        else:
-            print("Answer was corrent!!!!")
-            return self._award_coin_and_end_turn()
+        in_penalty_box = self.in_penalty_box[self.current_player]
+        if in_penalty_box and not self.is_getting_out_of_penalty_box:
+            self._next_player()
+            return True
+
+        # NB: the two spellings are legacy behaviour and are kept on purpose
+        print('Answer was correct!!!!' if in_penalty_box else "Answer was corrent!!!!")
+        return self._award_coin_and_end_turn()
 
     def _award_coin_and_end_turn(self):
         self.purses[self.current_player] += 1
