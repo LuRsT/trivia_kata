@@ -50,22 +50,22 @@ class Game:
     def how_many_players(self):
         return len(self.players)
 
-    def roll(self, roll):
+    def roll(self, rolled):
         print("%s is the current player" % self.players[self.current_player])
-        print("They have rolled a %s" % roll)
+        print("They have rolled a %s" % rolled)
 
         if self.in_penalty_box[self.current_player]:
-            if roll % 2 == 0:
+            if rolled % 2 == 0:
                 print("%s is not getting out of the penalty box" % self.players[self.current_player])
                 self.is_getting_out_of_penalty_box = False
                 return
             self.is_getting_out_of_penalty_box = True
             print("%s is getting out of the penalty box" % self.players[self.current_player])
 
-        self._move_and_ask(roll)
+        self._move_and_ask(rolled)
 
-    def _move_and_ask(self, roll):
-        self.places[self.current_player] = self.places[self.current_player] + roll
+    def _move_and_ask(self, rolled):
+        self.places[self.current_player] = self.places[self.current_player] + rolled
         if self.places[self.current_player] >= BOARD_SIZE:
             self.places[self.current_player] = self.places[self.current_player] - BOARD_SIZE
 
