@@ -1,10 +1,9 @@
 #!/usr/bin/env python
 
+from board import Board
 from player import Player
 from question_deck import QuestionDeck
 
-BOARD_SIZE = 12     # squares on the board; positions are 0 .. BOARD_SIZE - 1
-CATEGORIES = ('Pop', 'Science', 'Sports', 'Rock')  # squares cycle through these in order
 MAX_PLAYERS = 5     # legacy limit: the old 6-slot lists were indexed 1..n, so the 6th add() failed
 
 
@@ -14,7 +13,8 @@ class Game:
 
         self.players = []
 
-        self.deck = QuestionDeck(CATEGORIES)
+        self.board = Board()
+        self.deck = QuestionDeck(self.board.CATEGORIES)
 
         self.current_player = 0
         self.is_getting_out_of_penalty_box = False
@@ -57,9 +57,7 @@ class Game:
 
     def _move_and_ask(self, rolled):
         player = self._current_player_object
-        player.place = player.place + rolled
-        if player.place >= BOARD_SIZE:
-            player.place = player.place - BOARD_SIZE
+        player.place = self.board.advance(player.place, rolled)
 
         print(player.name + '\'s new location is ' + str(player.place))
         print("The category is %s" % self._current_category)
@@ -70,7 +68,7 @@ class Game:
 
     @property
     def _current_category(self):
-        return CATEGORIES[self._current_player_object.place % len(CATEGORIES)]
+        return self.board.category_at(self._current_player_object.place)
 
     def was_correctly_answered(self):
         player = self._current_player_object
