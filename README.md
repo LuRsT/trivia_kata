@@ -41,6 +41,16 @@ python3 -m pytest -q          # or: make        (uses uv)
 python3 produce_golden.py | diff - golden.txt && echo "golden OK"
 ```
 
+## Project structure (after refactoring)
+
+| File | Responsibility |
+|------|----------------|
+| `trivia.py` | `Game` - public facade; coordinates turns, penalty-box rules and scoring; also the console entry point |
+| `player.py` | `Player` - name, square, gold coins, penalty-box status, win rule |
+| `board.py` | `Board` - 12 squares, their categories, wrap-around movement |
+| `question_deck.py` | `QuestionDeck` - 50 questions per category, asked in order |
+| `tests/` | unit tests per class, characterization tests, golden-master test (`tests/golden/`) |
+
 ## Branching strategy
 
 | Branch | Purpose |
