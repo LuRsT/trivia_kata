@@ -4,7 +4,6 @@ from player import Player
 from question_deck import QuestionDeck
 
 BOARD_SIZE = 12     # squares on the board; positions are 0 .. BOARD_SIZE - 1
-COINS_TO_WIN = 6    # gold coins a player needs to win
 CATEGORIES = ('Pop', 'Science', 'Sports', 'Rock')  # squares cycle through these in order
 MAX_PLAYERS = 5     # legacy limit: the old 6-slot lists were indexed 1..n, so the 6th add() failed
 
@@ -85,7 +84,7 @@ class Game:
 
     def _award_coin_and_end_turn(self):
         player = self._current_player_object
-        player.purse += 1
+        player.add_coin()
         print(player.name + ' now has ' + str(player.purse) + ' Gold Coins.')
 
         no_winner_yet = self._no_winner_yet()
@@ -96,7 +95,7 @@ class Game:
         player = self._current_player_object
         print('Question was incorrectly answered')
         print(player.name + " was sent to the penalty box")
-        player.in_penalty_box = True
+        player.go_to_penalty_box()
 
         self._next_player()
         return True
@@ -106,7 +105,7 @@ class Game:
         if self.current_player == len(self.players): self.current_player = 0
 
     def _no_winner_yet(self):
-        return not (self._current_player_object.purse == COINS_TO_WIN)
+        return not self._current_player_object.has_won()
 
 
 from random import randrange
