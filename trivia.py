@@ -1,8 +1,9 @@
 #!/usr/bin/env python
 
+from question_deck import QuestionDeck
+
 BOARD_SIZE = 12     # squares on the board; positions are 0 .. BOARD_SIZE - 1
 COINS_TO_WIN = 6    # gold coins a player needs to win
-QUESTIONS_PER_CATEGORY = 50
 CATEGORIES = ('Pop', 'Science', 'Sports', 'Rock')  # squares cycle through these in order
 PLAYER_SLOTS = 6    # size of the per-player bookkeeping lists (index 0 is never used)
 
@@ -16,14 +17,10 @@ class Game:
         self.purses = [0] * PLAYER_SLOTS
         self.in_penalty_box = [0] * PLAYER_SLOTS
 
-        self.questions = {category: [] for category in CATEGORIES}
+        self.deck = QuestionDeck(CATEGORIES)
 
         self.current_player = 0
         self.is_getting_out_of_penalty_box = False
-
-        for i in range(QUESTIONS_PER_CATEGORY):
-            for category in CATEGORIES:
-                self.questions[category].append("%s Question %s" % (category, i))
 
     def is_playable(self):
         return self.how_many_players >= 2
@@ -69,7 +66,7 @@ class Game:
         self._ask_question()
 
     def _ask_question(self):
-        print(self.questions[self._current_category].pop(0))
+        print(self.deck.next_question(self._current_category))
 
     @property
     def _current_category(self):
