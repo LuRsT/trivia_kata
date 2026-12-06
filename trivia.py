@@ -9,7 +9,8 @@ MAX_PLAYERS = 5     # legacy limit: the old 6-slot lists were indexed 1..n, so t
 
 class Game:
 
-    def __init__(self):
+    def __init__(self, output=print):
+        self._output = output  # seam: tests (or a GUI) can inject their own output
 
         self.players = []
 
@@ -19,6 +20,9 @@ class Game:
         self.current_player = 0
         self.is_getting_out_of_penalty_box = False
 
+    def _say(self, message):
+        self._output(message)
+
     def is_playable(self):
         return self.how_many_players >= 2
 
@@ -27,8 +31,8 @@ class Game:
             raise IndexError("a game holds at most %s players" % MAX_PLAYERS)
         self.players.append(Player(player_name))
 
-        print(player_name + " was added")
-        print("They are player number %s" % len(self.players))
+        self._say(player_name + " was added")
+        self._say("They are player number %s" % len(self.players))
 
         return True
 
@@ -38,16 +42,16 @@ class Game:
 
     def roll(self, rolled):
         player = self._current_player_object
-        print("%s is the current player" % player.name)
-        print("They have rolled a %s" % rolled)
+        self._say("%s is the current player" % player.name)
+        self._say("They have rolled a %s" % rolled)
 
         if player.in_penalty_box:
             if rolled % 2 == 0:
-                print("%s is not getting out of the penalty box" % player.name)
+                self._say("%s is not getting out of the penalty box" % player.name)
                 self.is_getting_out_of_penalty_box = False
                 return
             self.is_getting_out_of_penalty_box = True
-            print("%s is getting out of the penalty box" % player.name)
+            self._say("%s is getting out of the penalty box" % player.name)
 
         self._move_and_ask(rolled)
 
@@ -59,12 +63,12 @@ class Game:
         player = self._current_player_object
         player.place = self.board.advance(player.place, rolled)
 
-        print(player.name + '\'s new location is ' + str(player.place))
-        print("The category is %s" % self._current_category)
+        self._say(player.name + '\'s new location is ' + str(player.place))
+        self._say("The category is %s" % self._current_category)
         self._ask_question()
 
     def _ask_question(self):
-        print(self.deck.next_question(self._current_category))
+        self._say(self.deck.next_question(self._current_category))
 
     @property
     def _current_category(self):
@@ -77,13 +81,13 @@ class Game:
             return True
 
         # NB: the two spellings are legacy behaviour and are kept on purpose
-        print('Answer was correct!!!!' if player.in_penalty_box else "Answer was corrent!!!!")
+        self._say('Answer was correct!!!!' if player.in_penalty_box else "Answer was corrent!!!!")
         return self._award_coin_and_end_turn()
 
     def _award_coin_and_end_turn(self):
         player = self._current_player_object
         player.add_coin()
-        print(player.name + ' now has ' + str(player.purse) + ' Gold Coins.')
+        self._say(player.name + ' now has ' + str(player.purse) + ' Gold Coins.')
 
         no_winner_yet = self._no_winner_yet()
         self._next_player()
@@ -91,8 +95,8 @@ class Game:
 
     def wrong_answer(self):
         player = self._current_player_object
-        print('Question was incorrectly answered')
-        print(player.name + " was sent to the penalty box")
+        self._say('Question was incorrectly answered')
+        self._say(player.name + " was sent to the penalty box")
         player.go_to_penalty_box()
 
         self._next_player()
