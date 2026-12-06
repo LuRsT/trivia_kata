@@ -50,32 +50,25 @@ class Game:
         print("They have rolled a %s" % roll)
 
         if self.in_penalty_box[self.current_player]:
-            if roll % 2 != 0:
-                self.is_getting_out_of_penalty_box = True
-
-                print("%s is getting out of the penalty box" % self.players[self.current_player])
-                self.places[self.current_player] = self.places[self.current_player] + roll
-                if self.places[self.current_player] > 11:
-                    self.places[self.current_player] = self.places[self.current_player] - 12
-
-                print(self.players[self.current_player] +
-                            '\'s new location is ' +
-                            str(self.places[self.current_player]))
-                print("The category is %s" % self._current_category)
-                self._ask_question()
-            else:
+            if roll % 2 == 0:
                 print("%s is not getting out of the penalty box" % self.players[self.current_player])
                 self.is_getting_out_of_penalty_box = False
-        else:
-            self.places[self.current_player] = self.places[self.current_player] + roll
-            if self.places[self.current_player] > 11:
-                self.places[self.current_player] = self.places[self.current_player] - 12
+                return
+            self.is_getting_out_of_penalty_box = True
+            print("%s is getting out of the penalty box" % self.players[self.current_player])
 
-            print(self.players[self.current_player] + \
-                        '\'s new location is ' + \
-                        str(self.places[self.current_player]))
-            print("The category is %s" % self._current_category)
-            self._ask_question()
+        self._move_and_ask(roll)
+
+    def _move_and_ask(self, roll):
+        self.places[self.current_player] = self.places[self.current_player] + roll
+        if self.places[self.current_player] > 11:
+            self.places[self.current_player] = self.places[self.current_player] - 12
+
+        print(self.players[self.current_player] +
+                    '\'s new location is ' +
+                    str(self.places[self.current_player]))
+        print("The category is %s" % self._current_category)
+        self._ask_question()
 
     def _ask_question(self):
         if self._current_category == 'Pop': print(self.pop_questions.pop(0))
@@ -97,50 +90,37 @@ class Game:
         return 'Rock'
 
     def was_correctly_answered(self):
-        if self.in_penalty_box[self.current_player]:
-            if self.is_getting_out_of_penalty_box:
-                print('Answer was correct!!!!')
-                self.purses[self.current_player] += 1
-                print(self.players[self.current_player] + \
-                    ' now has ' + \
-                    str(self.purses[self.current_player]) + \
-                    ' Gold Coins.')
+        in_penalty_box = self.in_penalty_box[self.current_player]
+        if in_penalty_box and not self.is_getting_out_of_penalty_box:
+            self._next_player()
+            return True
 
-                winner = self._did_player_win()
-                self.current_player += 1
-                if self.current_player == len(self.players): self.current_player = 0
+        # NB: the two spellings are legacy behaviour and are kept on purpose
+        print('Answer was correct!!!!' if in_penalty_box else "Answer was corrent!!!!")
+        return self._award_coin_and_end_turn()
 
-                return winner
-            else:
-                self.current_player += 1
-                if self.current_player == len(self.players): self.current_player = 0
-                return True
+    def _award_coin_and_end_turn(self):
+        self.purses[self.current_player] += 1
+        print(self.players[self.current_player] +
+            ' now has ' +
+            str(self.purses[self.current_player]) +
+            ' Gold Coins.')
 
-
-
-        else:
-
-            print("Answer was corrent!!!!")
-            self.purses[self.current_player] += 1
-            print(self.players[self.current_player] + \
-                ' now has ' + \
-                str(self.purses[self.current_player]) + \
-                ' Gold Coins.')
-
-            winner = self._did_player_win()
-            self.current_player += 1
-            if self.current_player == len(self.players): self.current_player = 0
-
-            return winner
+        winner = self._did_player_win()
+        self._next_player()
+        return winner
 
     def wrong_answer(self):
         print('Question was incorrectly answered')
         print(self.players[self.current_player] + " was sent to the penalty box")
         self.in_penalty_box[self.current_player] = True
 
+        self._next_player()
+        return True
+
+    def _next_player(self):
         self.current_player += 1
         if self.current_player == len(self.players): self.current_player = 0
-        return True
 
     def _did_player_win(self):
         return not (self.purses[self.current_player] == 6)
