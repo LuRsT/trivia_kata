@@ -19,7 +19,7 @@ category. A correct answer earns a gold coin, a wrong answer sends the player to
 | Name | Roll No. | Responsibility |
 |------|----------|----------------|
 | Farhan | Swen241102041 | Repository setup, README, extract-method branch |
-| Zubair | _roll no._ | Tests, magic numbers / rename branch |
+| Zubair | Swen241102040 | Tests, magic numbers / rename branch |
 | Taha | _roll no._ | Question-deck / lookup branches, CI |
 | Ali | _roll no._ | Analysis and UML, Player / Board / output-seam branches |
 
