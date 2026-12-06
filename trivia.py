@@ -1,14 +1,19 @@
 #!/usr/bin/env python
 
+BOARD_SIZE = 12     # squares on the board; positions are 0 .. BOARD_SIZE - 1
+COINS_TO_WIN = 6    # gold coins a player needs to win
+QUESTIONS_PER_CATEGORY = 50
+PLAYER_SLOTS = 6    # size of the per-player bookkeeping lists (index 0 is never used)
+
 
 class Game:
 
     def __init__(self):
 
         self.players = []
-        self.places = [0] * 6
-        self.purses = [0] * 6
-        self.in_penalty_box = [0] * 6
+        self.places = [0] * PLAYER_SLOTS
+        self.purses = [0] * PLAYER_SLOTS
+        self.in_penalty_box = [0] * PLAYER_SLOTS
 
         self.pop_questions = []
         self.science_questions = []
@@ -18,7 +23,7 @@ class Game:
         self.current_player = 0
         self.is_getting_out_of_penalty_box = False
 
-        for i in range(50):
+        for i in range(QUESTIONS_PER_CATEGORY):
             self.pop_questions.append("Pop Question %s" % i)
             self.science_questions.append("Science Question %s" % i)
             self.sports_questions.append("Sports Question %s" % i)
@@ -45,24 +50,24 @@ class Game:
     def how_many_players(self):
         return len(self.players)
 
-    def roll(self, roll):
+    def roll(self, rolled):
         print("%s is the current player" % self.players[self.current_player])
-        print("They have rolled a %s" % roll)
+        print("They have rolled a %s" % rolled)
 
         if self.in_penalty_box[self.current_player]:
-            if roll % 2 == 0:
+            if rolled % 2 == 0:
                 print("%s is not getting out of the penalty box" % self.players[self.current_player])
                 self.is_getting_out_of_penalty_box = False
                 return
             self.is_getting_out_of_penalty_box = True
             print("%s is getting out of the penalty box" % self.players[self.current_player])
 
-        self._move_and_ask(roll)
+        self._move_and_ask(rolled)
 
-    def _move_and_ask(self, roll):
-        self.places[self.current_player] = self.places[self.current_player] + roll
-        if self.places[self.current_player] > 11:
-            self.places[self.current_player] = self.places[self.current_player] - 12
+    def _move_and_ask(self, rolled):
+        self.places[self.current_player] = self.places[self.current_player] + rolled
+        if self.places[self.current_player] >= BOARD_SIZE:
+            self.places[self.current_player] = self.places[self.current_player] - BOARD_SIZE
 
         print(self.players[self.current_player] +
                     '\'s new location is ' +
@@ -106,7 +111,7 @@ class Game:
             str(self.purses[self.current_player]) +
             ' Gold Coins.')
 
-        winner = self._did_player_win()
+        winner = self._no_winner_yet()
         self._next_player()
         return winner
 
@@ -122,8 +127,8 @@ class Game:
         self.current_player += 1
         if self.current_player == len(self.players): self.current_player = 0
 
-    def _did_player_win(self):
-        return not (self.purses[self.current_player] == 6)
+    def _no_winner_yet(self):
+        return not (self.purses[self.current_player] == COINS_TO_WIN)
 
 
 from random import randrange
