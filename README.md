@@ -9,7 +9,7 @@ Refactoring of the **Trivia Game** legacy code (Group 8, Software Construction &
 
 ## The game in one paragraph
 
-2 to 6 players move around a 12-square board. Each square belongs to a category
+2 to 5 players move around a 12-square board. Each square belongs to a category
 (Pop, Science, Sports, Rock). A player rolls a die, moves, and answers a question from that
 category. A correct answer earns a gold coin, a wrong answer sends the player to the penalty box
 (only an odd roll gets them out again). The first player to own 6 coins wins.
