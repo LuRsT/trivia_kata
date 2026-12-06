@@ -1,0 +1,41 @@
+// UML class diagram: legacy Trivia code (before refactoring)
+digraph before {
+  graph [rankdir=LR, fontname="DejaVu Sans", pad=0.3, nodesep=0.6, ranksep=1.0, labelloc=t,
+         label="BEFORE - legacy design: one Large Class (God Class) with parallel arrays", fontsize=16];
+  node  [shape=plaintext, fontname="DejaVu Sans", fontsize=11];
+  edge  [fontname="DejaVu Sans", fontsize=10];
+
+  Game [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#FDECEA">
+      <TR><TD BORDER="1" SIDES="B" ALIGN="CENTER"><B>Game</B></TD></TR>
+      <TR><TD ALIGN="LEFT" BALIGN="LEFT" BORDER="1" SIDES="B">
+        + players : list[str]<BR/>
+        + places : list[int] = [0]*6<BR/>
+        + purses : list[int] = [0]*6<BR/>
+        + in_penalty_box : list[int] = [0]*6<BR/>
+        + pop_questions : list[str]<BR/>
+        + science_questions : list[str]<BR/>
+        + sports_questions : list[str]<BR/>
+        + rock_questions : list[str]<BR/>
+        + current_player : int<BR/>
+        + is_getting_out_of_penalty_box : bool</TD></TR>
+      <TR><TD ALIGN="LEFT" BALIGN="LEFT">
+        + create_rock_question(index)<BR/>
+        + is_playable() : bool<BR/>
+        + add(player_name) : bool<BR/>
+        + how_many_players : int<BR/>
+        + roll(roll)   <I>[long, duplicated move code]</I><BR/>
+        + was_correctly_answered() : bool   <I>[nested ifs]</I><BR/>
+        + wrong_answer() : bool<BR/>
+        - _ask_question()   <I>[4 x if]</I><BR/>
+        - _current_category : str   <I>[10 x if]</I><BR/>
+        - _did_player_win() : bool   <I>[misleading name]</I></TD></TR>
+    </TABLE>>];
+
+  Out [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#F2F2F2">
+      <TR><TD><B>print()</B><BR/>&lt;&lt;built-in&gt;&gt;</TD></TR>
+    </TABLE>>];
+
+  Game -> Out [style=dashed, arrowhead=vee, label="hard-wired\ndependency"];
+}

@@ -1,0 +1,69 @@
+// UML class diagram: target design (after refactoring)
+digraph after {
+  graph [rankdir=LR, fontname="DejaVu Sans", pad=0.3, nodesep=0.5, ranksep=0.9, labelloc=t,
+         label="AFTER - target design: Game coordinates Player, Board and QuestionDeck", fontsize=16];
+  node  [shape=plaintext, fontname="DejaVu Sans", fontsize=11];
+  edge  [fontname="DejaVu Sans", fontsize=10];
+
+  Game [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#E8F4EA">
+      <TR><TD BORDER="1" SIDES="B"><B>Game</B></TD></TR>
+      <TR><TD ALIGN="LEFT" BALIGN="LEFT" BORDER="1" SIDES="B">
+        + players : list[Player]<BR/>
+        + current_player : int<BR/>
+        + is_getting_out_of_penalty_box : bool<BR/>
+        - board : Board<BR/>
+        - deck : QuestionDeck<BR/>
+        - output : Callable[[str], None]</TD></TR>
+      <TR><TD ALIGN="LEFT" BALIGN="LEFT">
+        + add(player_name) : bool<BR/>
+        + is_playable() : bool<BR/>
+        + how_many_players : int<BR/>
+        + roll(rolled)<BR/>
+        + was_correctly_answered() : bool<BR/>
+        + wrong_answer() : bool<BR/>
+        - _move_and_ask(player, rolled)<BR/>
+        - _next_player()<BR/>
+        - _say(message)</TD></TR>
+    </TABLE>>];
+
+  Player [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#E8F0FB">
+      <TR><TD BORDER="1" SIDES="B"><B>Player</B></TD></TR>
+      <TR><TD ALIGN="LEFT" BALIGN="LEFT" BORDER="1" SIDES="B">
+        + name : str<BR/>
+        + place : int<BR/>
+        + purse : int<BR/>
+        + in_penalty_box : bool</TD></TR>
+      <TR><TD ALIGN="LEFT" BALIGN="LEFT">
+        + add_coin()<BR/>
+        + go_to_penalty_box()<BR/>
+        + has_won() : bool</TD></TR>
+    </TABLE>>];
+
+  Board [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#FFF6E0">
+      <TR><TD BORDER="1" SIDES="B"><B>Board</B></TD></TR>
+      <TR><TD ALIGN="LEFT" BALIGN="LEFT" BORDER="1" SIDES="B">
+        + SIZE : int = 12<BR/>
+        + CATEGORIES : tuple[str] = (Pop, Science, Sports, Rock)</TD></TR>
+      <TR><TD ALIGN="LEFT" BALIGN="LEFT">
+        + category_at(place) : str<BR/>
+        + advance(place, steps) : int</TD></TR>
+    </TABLE>>];
+
+  Deck [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#F5EAFB">
+      <TR><TD BORDER="1" SIDES="B"><B>QuestionDeck</B></TD></TR>
+      <TR><TD ALIGN="LEFT" BALIGN="LEFT" BORDER="1" SIDES="B">
+        + QUESTIONS_PER_CATEGORY : int = 50<BR/>
+        - questions : dict[str, deque[str]]</TD></TR>
+      <TR><TD ALIGN="LEFT" BALIGN="LEFT">
+        + next_question(category) : str</TD></TR>
+    </TABLE>>];
+
+  Game -> Player [arrowtail=diamond, dir=both, arrowhead=vee, label="1 .. 5 players", headlabel="*"];
+  Game -> Board  [arrowhead=vee, label="uses"];
+  Game -> Deck   [arrowhead=vee, label="uses"];
+  Deck -> Board  [style=dashed, arrowhead=vee, label="categories from"];
+}
