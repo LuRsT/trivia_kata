@@ -95,35 +95,24 @@ class Game:
         if self.in_penalty_box[self.current_player]:
             if self.is_getting_out_of_penalty_box:
                 print('Answer was correct!!!!')
-                self.purses[self.current_player] += 1
-                print(self.players[self.current_player] + \
-                    ' now has ' + \
-                    str(self.purses[self.current_player]) + \
-                    ' Gold Coins.')
-
-                winner = self._did_player_win()
-                self._next_player()
-
-                return winner
+                return self._award_coin_and_end_turn()
             else:
                 self._next_player()
                 return True
-
-
-
         else:
-
             print("Answer was corrent!!!!")
-            self.purses[self.current_player] += 1
-            print(self.players[self.current_player] + \
-                ' now has ' + \
-                str(self.purses[self.current_player]) + \
-                ' Gold Coins.')
+            return self._award_coin_and_end_turn()
 
-            winner = self._did_player_win()
-            self._next_player()
+    def _award_coin_and_end_turn(self):
+        self.purses[self.current_player] += 1
+        print(self.players[self.current_player] +
+            ' now has ' +
+            str(self.purses[self.current_player]) +
+            ' Gold Coins.')
 
-            return winner
+        winner = self._did_player_win()
+        self._next_player()
+        return winner
 
     def wrong_answer(self):
         print('Question was incorrectly answered')
