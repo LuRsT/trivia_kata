@@ -2,6 +2,8 @@
 
 BOARD_SIZE = 12     # squares on the board; positions are 0 .. BOARD_SIZE - 1
 COINS_TO_WIN = 6    # gold coins a player needs to win
+QUESTIONS_PER_CATEGORY = 50
+PLAYER_SLOTS = 6    # size of the per-player bookkeeping lists (index 0 is never used)
 
 
 class Game:
@@ -9,9 +11,9 @@ class Game:
     def __init__(self):
 
         self.players = []
-        self.places = [0] * 6
-        self.purses = [0] * 6
-        self.in_penalty_box = [0] * 6
+        self.places = [0] * PLAYER_SLOTS
+        self.purses = [0] * PLAYER_SLOTS
+        self.in_penalty_box = [0] * PLAYER_SLOTS
 
         self.pop_questions = []
         self.science_questions = []
@@ -21,7 +23,7 @@ class Game:
         self.current_player = 0
         self.is_getting_out_of_penalty_box = False
 
-        for i in range(50):
+        for i in range(QUESTIONS_PER_CATEGORY):
             self.pop_questions.append("Pop Question %s" % i)
             self.science_questions.append("Science Question %s" % i)
             self.sports_questions.append("Sports Question %s" % i)
