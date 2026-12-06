@@ -1,5 +1,8 @@
 #!/usr/bin/env python
 
+BOARD_SIZE = 12     # squares on the board; positions are 0 .. BOARD_SIZE - 1
+COINS_TO_WIN = 6    # gold coins a player needs to win
+
 
 class Game:
 
@@ -61,8 +64,8 @@ class Game:
 
     def _move_and_ask(self, roll):
         self.places[self.current_player] = self.places[self.current_player] + roll
-        if self.places[self.current_player] > 11:
-            self.places[self.current_player] = self.places[self.current_player] - 12
+        if self.places[self.current_player] >= BOARD_SIZE:
+            self.places[self.current_player] = self.places[self.current_player] - BOARD_SIZE
 
         print(self.players[self.current_player] +
                     '\'s new location is ' +
@@ -123,7 +126,7 @@ class Game:
         if self.current_player == len(self.players): self.current_player = 0
 
     def _did_player_win(self):
-        return not (self.purses[self.current_player] == 6)
+        return not (self.purses[self.current_player] == COINS_TO_WIN)
 
 
 from random import randrange
