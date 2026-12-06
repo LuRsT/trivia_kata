@@ -16,22 +16,14 @@ class Game:
         self.purses = [0] * PLAYER_SLOTS
         self.in_penalty_box = [0] * PLAYER_SLOTS
 
-        self.pop_questions = []
-        self.science_questions = []
-        self.sports_questions = []
-        self.rock_questions = []
+        self.questions = {category: [] for category in CATEGORIES}
 
         self.current_player = 0
         self.is_getting_out_of_penalty_box = False
 
         for i in range(QUESTIONS_PER_CATEGORY):
-            self.pop_questions.append("Pop Question %s" % i)
-            self.science_questions.append("Science Question %s" % i)
-            self.sports_questions.append("Sports Question %s" % i)
-            self.rock_questions.append(self.create_rock_question(i))
-
-    def create_rock_question(self, index):
-        return "Rock Question %s" % index
+            for category in CATEGORIES:
+                self.questions[category].append("%s Question %s" % (category, i))
 
     def is_playable(self):
         return self.how_many_players >= 2
@@ -77,10 +69,7 @@ class Game:
         self._ask_question()
 
     def _ask_question(self):
-        if self._current_category == 'Pop': print(self.pop_questions.pop(0))
-        if self._current_category == 'Science': print(self.science_questions.pop(0))
-        if self._current_category == 'Sports': print(self.sports_questions.pop(0))
-        if self._current_category == 'Rock': print(self.rock_questions.pop(0))
+        print(self.questions[self._current_category].pop(0))
 
     @property
     def _current_category(self):
