@@ -20,8 +20,8 @@ category. A correct answer earns a gold coin, a wrong answer sends the player to
 |------|----------|----------------|
 | Farhan | Swen241102041 | Repository setup, README, extract-method branch |
 | Zubair | Swen241102040 | Tests, magic numbers / rename branch |
-| Taha | _roll no._ | Question-deck / lookup branches, CI |
-| Ali | _roll no._ | Analysis and UML, Player / Board / output-seam branches |
+| Taha | Swen241102050 | Question-deck / lookup branches, CI |
+| Ali | Swen241102008 | Analysis and UML, Player / Board / output-seam branches |
 
 ## Requirements
 
